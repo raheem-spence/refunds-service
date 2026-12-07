@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from fastapi import Depends
+from fastapi import Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -18,4 +18,11 @@ def create_refund(payload: RefundCreate, db: Session = Depends(get_db)):
     db.add(refund)
     db.commit()
     db.refresh(refund)
+    return refund
+
+@app.get("/refunds/{refund_id}", response_model=RefundOut)
+def get_refund(refund_id: int, db: Session = Depends(get_db)):
+    refund = db.get(Refund, refund_id)
+    if refund is None:
+        raise HTTPException(status_code=404, detail="Refund not found")
     return refund
