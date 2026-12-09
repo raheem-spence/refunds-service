@@ -2,16 +2,21 @@
 A Python backend service for safe, idempotent refund processing with tests
 
 ## Status
-Day 1: project skeleton, health endpoint, and first passing test
+**Done**
+- [x] FastAPI service with a health endpoint
+- [x] Create and fetch refunds, backed by MySQL through SQLAlchemy
+- [x] Idempotency keys: the same request with the same `Idempotency-Key` returns the original refund instead of creating a duplicate, and reusing a key with a different request returns 409
+- [x] Safe money math using `Decimal` and `Numeric(12,2)`
+- [x] Refund state machine: `pending` -> `approved` or `failed`, `approved` -> `paid` or `failed`, with `paid` and `failed` final. Illegal moves return 409
+- [x] Docker compose with MySQL
+- [x] Tests that run against a real MySQL database in GitHub Actions CI
 
-## Planned
-- Refund requests, with approval and payout steps
-- Idempotency keys, so the same request never pays out twice
-- Safe money math using Decimal
-- Audit log of every state change
-- Concurrency tests
-- Docker Compose with MySQL
-- GitHub Actions CI
+**Planned**
+- [ ] Audit log of every status change
+- [ ] Concurrency test for simultaneous requests with the same idempotency key
+- [ ] Dockerfile and an app service in Compose
+- [ ] Optional: publish refund events to Kafka or Redpanda
+
 
 ## Run locally
 ```bash
