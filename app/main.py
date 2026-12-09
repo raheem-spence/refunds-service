@@ -10,6 +10,9 @@ from app.db import get_db
 from app.models import Refund
 from app.schemas import RefundCreate, RefundOut
 
+from app.schemas import StatusChange
+from app.state_machine import can_transition
+
 app = FastAPI()
 
 @app.get("/health")
@@ -69,3 +72,18 @@ def get_refund(refund_id: int, db: Session = Depends(get_db)):
     if refund is None:
         raise HTTPException(status_code=404, detail="Refund not found")
     return refund
+
+@app.post("/refunds/{refund_id}/status", response_model=RefundOut)
+def change_status(refund_id: int, change: StatusChange, db: Session = Depends(get_db)):
+    refund = db.get(Refund, refund_id)
+    if refund is None:
+        raise HTTPException(404, "Refund not found")
+    if not can_transition(refund.status, change.status):
+        raise HTTPException(
+            409, f"Cannot move from {refund.status} to {change.status.value}"
+        )
+    refund.status = change.status.value
+    db.commit()
+    db.refresh(refund)
+    return refund
+

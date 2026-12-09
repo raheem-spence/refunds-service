@@ -2,6 +2,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
+from app.state_machine import RefundStatus
 
 class RefundCreate(BaseModel):
     order_id: str = Field(min_length=1, max_length=64)
@@ -17,3 +18,6 @@ class RefundOut(BaseModel):
     currency: str
     status: str
     created_at: datetime
+
+class StatusChange(BaseModel):
+    status: RefundStatus
