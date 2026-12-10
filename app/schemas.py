@@ -1,3 +1,5 @@
+# schemas.py defines the shape of data going in and out of the API (Pydantic). Like DTOs in Java
+
 from datetime import datetime
 from decimal import Decimal
 
@@ -19,5 +21,19 @@ class RefundOut(BaseModel):
     status: str
     created_at: datetime
 
+# BaseModel is a Pydantic class. It describes the shape of incoming data and validates it.
+# so StatusChange says the status field must be a member of the RefundStatus class  which is the enum with the four allowed values
+# a bad value like "banana" gets rejected automatically with a 422
+
+# FastAPI converts the incoming text into that member
 class StatusChange(BaseModel):
     status: RefundStatus
+
+class RefundEventOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    refund_id: int
+    from_status: str
+    to_status: str
+    created_at: datetime

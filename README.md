@@ -10,9 +10,9 @@ A Python backend service for safe, idempotent refund processing with tests
 - [x] Refund state machine: `pending` -> `approved` or `failed`, `approved` -> `paid` or `failed`, with `paid` and `failed` final. Illegal moves return 409
 - [x] Docker compose with MySQL
 - [x] Tests that run against a real MySQL database in GitHub Actions CI
+- [x] Audit log of every status change, with a history endpoint
 
 **Planned**
-- [ ] Audit log of every status change
 - [ ] Concurrency test for simultaneous requests with the same idempotency key
 - [ ] Dockerfile and an app service in Compose
 - [ ] Optional: publish refund events to Kafka or Redpanda
