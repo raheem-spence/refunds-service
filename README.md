@@ -11,9 +11,10 @@ A Python backend service for safe, idempotent refund processing with tests
 - [x] Docker compose with MySQL
 - [x] Tests that run against a real MySQL database in GitHub Actions CI
 - [x] Audit log of every status change, with a history endpoint
+- [x] Concurrency test for simultaneous requests with the same idempotency key
 
 **Planned**
-- [ ] Concurrency test for simultaneous requests with the same idempotency key
+- [ ] React and TypeScript dashboard for refunds, with status history
 - [ ] Dockerfile and an app service in Compose
 - [ ] Optional: publish refund events to Kafka or Redpanda
 
